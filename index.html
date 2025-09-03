@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malla Curricular de Ingeniería de Sistemas</title>
+    <meta name="description" content="Visualiza la malla curricular interactiva de la carrera de Ingeniería de Sistemas.">
+    <meta name="author" content="Tu Nombre o Institución">
+    <meta name="keywords" content="malla curricular, ingeniería de sistemas, universidad, plan de estudios">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="controls" aria-label="Controles de visualización">
+            <button id="theme-toggle" aria-label="Cambiar entre tema claro y oscuro">
+                Cambiar Tema
+            </button>
+
+            <label for="halo-color-select">Color del Halo:</label>
+            <select id="halo-color-select" aria-label="Seleccionar color del halo">
+                <option value="gold" selected>Amarillo</option>
+                <option value="magenta">Magenta</option>
+                <option value="springgreen">Verde Menta</option>
+                <option value="deepskyblue">Azul Cielo</option>
+            </select>
+        </div>
+
+        <h1>Malla Curricular</h1>
+        <p>Ingeniería de Sistemas</p>
+    </header>
+
+    <main>
+        <section id="malla-container" aria-label="Malla curricular interactiva">
+            <!-- Se renderiza dinámicamente con JavaScript -->
+        </section>
+
+        <section id="materias-curso" aria-label="Materias en curso">
+            <h2>Materias en curso</h2>
+            <div id="curso-container">
+                <!-- Aquí se mostrarán las materias seleccionadas -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Tu Nombre o Institución. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
