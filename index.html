@@ -19,6 +19,7 @@
             </button>
 
             <label for="halo-color-select">Color del Halo:</label>
+            <p> Cambia el color de las materias pasadas a tu preferencia! </p>
             <select id="halo-color-select" aria-label="Seleccionar color del halo">
                 <option value="gold" selected>Amarillo</option>
                 <option value="magenta">Magenta</option>
@@ -42,6 +43,28 @@
                 <!-- Aquí se mostrarán las materias seleccionadas -->
             </div>
         </section>
+
+        <!-- Botón o pestaña para abrir el horario -->
+        <button id="abrir-horario">Crear horario</button>
+        <!-- Contenedor del horario -->
+        <div id="horario-container" style="display:none;">
+            <h2>Horario semanal</h2>    
+        <button id="limpiar-horario">🧹 Limpiar todo</button>
+            <table id="horario-table">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miércoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sábado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </main>
 
     <footer>

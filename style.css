@@ -282,3 +282,22 @@ button:active,
     font-size: 1em;
     color: var(--text-color);
 }
+
+#horario-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+#horario-table th, #horario-table td {
+    border: 1px solid #ccc;
+    text-align: center;
+    padding: 8px;
+    min-width: 100px;
+}
+#horario-table td.bloque {
+    cursor: pointer;
+    transition: 0.2s;
+}
+#horario-table td.bloque:hover {
+    background-color: #eee;
+}
