@@ -387,4 +387,149 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme(localStorage.getItem('theme') || 'light-theme');
     renderizarMalla();
     renderizarMateriasEnCurso();
+
+    // --- HORARIO ---
+    let horarioGuardado = JSON.parse(localStorage.getItem('horario')) || {};
+
+    // Genera la tabla de horario (bloques de 45 min)
+    function generarHorario() {
+        const horarioTable = document.querySelector('#horario-table tbody');
+        horarioTable.innerHTML = '';
+
+        const horas = [];
+        let hora = 7, minuto = 0;
+        for (let i = 0; i < 16; i++) { // de 7:00 a 19:00
+            const horaStr = `${hora.toString().padStart(2, '0')}:${minuto === 0 ? '00' : '45'}`;
+            horas.push(horaStr);
+            minuto += 45;
+            if (minuto >= 60) {
+                hora++;
+                minuto = 0;
+            }
+        }
+
+        horas.forEach(h => {
+            const tr = document.createElement('tr');
+            const th = document.createElement('th');
+            th.textContent = h;
+            tr.appendChild(th);
+
+            for (let d = 0; d < 6; d++) { // lunes a sábado
+                const td = document.createElement('td');
+                td.dataset.dia = d;
+                td.dataset.hora = h;
+                td.classList.add('bloque');
+                td.addEventListener('click', () => abrirMenuBloque(td));
+                tr.appendChild(td);
+            }
+
+            horarioTable.appendChild(tr);
+        });
+    }
+
+    // Muestra menú al hacer clic en un bloque
+    function abrirMenuBloque(td) {
+        const dia = td.dataset.dia;
+        const hora = td.dataset.hora;
+
+        const materiaActual = horarioGuardado[dia]?.[hora]
+            ? getMateriaByCodigo(horarioGuardado[dia][hora])
+            : null;
+
+        let opcionesTexto = "Selecciona una opción:\n";
+        opcionesTexto += materiaActual
+            ? `1. Cambiar materia (${materiaActual.nombre})\n2. Eliminar materia\n3. Cancelar`
+            : "1. Asignar materia\n2. Cancelar";
+
+        const opcion = prompt(opcionesTexto);
+
+        if (materiaActual) {
+            if (opcion === "1") {
+                asignarMateriaBloque(td);
+            } else if (opcion === "2") {
+                eliminarBloque(dia, hora, td);
+            }
+        } else {
+            if (opcion === "1") {
+                asignarMateriaBloque(td);
+            }
+        }
+    }
+
+    // Asignar materia desde lista de materias en curso
+    function asignarMateriaBloque(td) {
+        if (!enCurso.length) {
+            alert("No tienes materias en curso para asignar.");
+            return;
+        }
+
+        const seleccion = prompt(
+            "Selecciona la materia (número):\n" +
+            enCurso.map((c, i) => `${i + 1}. ${getMateriaByCodigo(c).nombre}`).join('\n')
+        );
+
+        const index = parseInt(seleccion) - 1;
+        if (isNaN(index) || index < 0 || index >= enCurso.length) return;
+
+        const materia = getMateriaByCodigo(enCurso[index]);
+        td.textContent = materia.nombre;
+        td.style.backgroundColor = materia.color;
+
+        guardarBloque(td.dataset.dia, td.dataset.hora, materia.codigo);
+    }
+
+    // Guardar un bloque
+    function guardarBloque(dia, hora, codigoMateria) {
+        horarioGuardado[dia] = horarioGuardado[dia] || {};
+        horarioGuardado[dia][hora] = codigoMateria;
+        localStorage.setItem('horario', JSON.stringify(horarioGuardado));
+    }
+
+    // Eliminar materia de un bloque
+    function eliminarBloque(dia, hora, td) {
+        if (!horarioGuardado[dia] || !horarioGuardado[dia][hora]) return;
+        delete horarioGuardado[dia][hora];
+        localStorage.setItem('horario', JSON.stringify(horarioGuardado));
+
+        td.textContent = '';
+        td.style.backgroundColor = '';
+    }
+
+    // Cargar horario guardado
+    function cargarHorario() {
+        Object.entries(horarioGuardado).forEach(([dia, horas]) => {
+            Object.entries(horas).forEach(([hora, codigo]) => {
+                const td = document.querySelector(`td[data-dia="${dia}"][data-hora="${hora}"]`);
+                const materia = getMateriaByCodigo(codigo);
+                if (td && materia) {
+                    td.textContent = materia.nombre;
+                    td.style.backgroundColor = materia.color;
+                }
+            });
+        });
+    }
+
+    // Limpiar todo el horario
+    function limpiarHorario() {
+        if (confirm("¿Seguro que deseas borrar todo el horario?")) {
+            horarioGuardado = {};
+            localStorage.removeItem('horario');
+            generarHorario();
+        }
+    }
+
+    // Mostrar / ocultar el horario
+    document.getElementById('abrir-horario').addEventListener('click', () => {
+        const cont = document.getElementById('horario-container');
+        const visible = cont.style.display === 'block';
+        cont.style.display = visible ? 'none' : 'block';
+        if (!visible) {
+            generarHorario();
+            cargarHorario();
+        }
+    });
+
+    // Botón limpiar
+    document.getElementById('limpiar-horario').addEventListener('click', limpiarHorario);
+
 });
